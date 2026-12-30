@@ -1,0 +1,18 @@
+export default {
+  devIndicators: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: Object.entries({
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+          "Content-Security-Policy":
+            "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+        }).map(([key, value]) => ({ key, value })),
+      },
+    ];
+  },
+};
