@@ -76,7 +76,7 @@ export const initial: Profile = schema.parse({
   titles:
     "Mathematics Teacher, Physical Educator, System Administrator, Real Estate Professional",
   interests:
-    "Technology, Stock Market, Programming, Education, Personal Development, Finance",
+    "Stock Market, Technology, Programming, Education, Personal Development, Finance",
   photo: "",
   resume: "",
   entries: [],

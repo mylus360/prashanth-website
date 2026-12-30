@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import {
+  TrendingUp,
   Moon,
   Sun,
   ArrowUpRight,
@@ -188,6 +189,11 @@ export default function Site({
   const fields = split(p.career),
     interests = split(p.interests),
     [first, ...rest] = p.name.split(" ");
+  const isMarket = (interest: string) =>
+    interest.toLowerCase() === "stock market";
+  const market = interests.find(isMarket);
+  const otherInterests = interests.filter((item) => !isMarket(item));
+  const stockPriority = "The stock market is my utmost priority.";
   useEffect(() => {
     function update() {
       scroll(scrollY > 500);
@@ -357,7 +363,16 @@ export default function Site({
                   p[k] && (
                     <article key={k}>
                       <h3>{labels[k]}</h3>
-                      <p>{p[k]}</p>
+                      <p>
+                        {k === "interests" && market ? stockPriority : p[k]}
+                      </p>
+                      {k === "interests" &&
+                        market &&
+                        otherInterests.length > 0 && (
+                          <p>
+                            Other interests include {otherInterests.join(", ")}.
+                          </p>
+                        )}
                     </article>
                   ),
               )}
@@ -471,8 +486,23 @@ export default function Site({
                 <h2>
                   Interests<b>.</b>
                 </h2>
+                {market && (
+                  <div className="mb-6 flex items-center gap-4 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-5">
+                    <TrendingUp
+                      className="shrink-0 text-[var(--gold)]"
+                      size={32}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <h3>{market}</h3>
+                      <p className="mt-1 text-[var(--muted)]">
+                        {stockPriority}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 <div className="flex gap-3 flex-wrap">
-                  {interests.map((x, i) => (
+                  {otherInterests.map((x, i) => (
                     <span className="pill" key={i}>
                       {x}
                     </span>
