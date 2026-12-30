@@ -39,8 +39,13 @@ import {
 export function useProfile(profile: Profile) {
   const [p, set] = useState(profile);
   useEffect(() => {
-    if (!connected && localStorage.bio)
-      set(schema.parse(JSON.parse(localStorage.bio)));
+    if (connected) return;
+    try {
+      const draft = localStorage.getItem("bio");
+      if (draft) set(schema.parse(JSON.parse(draft)));
+    } catch {
+      // Keep the server profile if storage is blocked or an older draft is invalid.
+    }
   }, []);
   return [p, set] as const;
 }
@@ -279,13 +284,14 @@ export default function Site({
             <button
               aria-label="Toggle color theme"
               className="theme"
-              onClick={() =>
-                (localStorage.theme = document.documentElement.classList.toggle(
-                  "dark",
-                )
-                  ? "dark"
-                  : "light")
-              }
+              onClick={() => {
+                const dark = document.documentElement.classList.toggle("dark");
+                try {
+                  localStorage.setItem("theme", dark ? "dark" : "light");
+                } catch {
+                  // A private frame may only support an in-memory theme.
+                }
+              }}
             >
               <Moon />
               <Sun />
