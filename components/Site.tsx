@@ -1,4 +1,5 @@
 "use client";
+import Biography from "./Biography";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
@@ -177,14 +178,18 @@ function Contact({ p }: { p: Profile }) {
 export default function Site({
   profile,
   about = false,
+  biography = false,
 }: {
   profile: Profile;
   about?: boolean;
+  biography?: boolean;
 }) {
   const [p] = useProfile(profile),
     [menu, toggle] = useState(false),
     [top, scroll] = useState(false),
-    [active, setActive] = useState(about ? "About Me" : "Home");
+    [active, setActive] = useState(
+      biography ? "My Biography" : about ? "About Me" : "Home",
+    );
   const dialog = useRef<HTMLDialogElement>(null);
   const fields = split(p.career),
     interests = split(p.interests),
@@ -198,7 +203,7 @@ export default function Site({
   useEffect(() => {
     function update() {
       scroll(scrollY > 500);
-      if (!about)
+      if (!about && !biography)
         setActive(
           ["Interests", "Education", "My Journey"].find(
             (x) =>
@@ -214,10 +219,11 @@ export default function Site({
     update();
     window.addEventListener("scroll", update);
     return () => window.removeEventListener("scroll", update);
-  }, [about]);
+  }, [about, biography]);
   const links = [
     ["Home", "/"],
     ["About Me", "/about"],
+    ["My Biography", "/biography"],
     ["My Journey", "/#journey"],
     ...(education.length ? [["Education", "/#education"]] : []),
     ...(interests.length ? [["Interests", "/#interests"]] : []),
@@ -331,7 +337,9 @@ export default function Site({
         initial={{ opacity: 0.8 }}
         animate={{ opacity: 1 }}
       >
-        {about ? (
+        {biography ? (
+          <Biography />
+        ) : about ? (
           <section className="wrap section">
             <div className="eyebrow">About Me</div>
             <h1>

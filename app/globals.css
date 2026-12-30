@@ -94,10 +94,10 @@ b {
   font-weight: inherit;
 }
 nav {
-  gap: clamp(24px, 3vw, 54px);
+  gap: clamp(18px, 2vw, 36px);
   font-size: 14px;
   font-weight: 650;
-  margin-left: 8%;
+  margin-left: 2%;
 }
 nav a {
   position: relative;
@@ -420,7 +420,7 @@ input[type="file"]::file-selector-button {
     font-size: 6.8vw;
   }
 }
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
   .mobile {
     display: block;
   }
@@ -580,5 +580,71 @@ input[type="file"]::file-selector-button {
   .schools li {
     grid-template-columns: 1fr;
     gap: 0.6rem;
+  }
+}
+.memoir {
+  max-width: 920px;
+}
+.memoir :lang(te),
+.memoir:lang(te) {
+  font-family: "Noto Sans Telugu Variable", sans-serif;
+  letter-spacing: normal;
+  line-height: 1.85;
+}
+.memoir h1:lang(te) {
+  font-size: clamp(39px, 6vw, 72px);
+  line-height: 1.35;
+}
+.languages {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  align-items: center;
+}
+.languages button {
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 0 14px;
+  min-height: 38px;
+}
+.languages button[aria-pressed="true"] {
+  background: var(--button);
+  color: var(--on);
+}
+.memoir p {
+  line-height: 1.85;
+  color: var(--muted);
+}
+.memoir > p {
+  font-size: clamp(18px, 2vw, 22px);
+  max-width: 680px;
+  margin-bottom: 42px;
+}
+.memoir > section {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  border-top: 1px solid var(--line);
+  padding: 34px 0;
+  gap: 20px;
+}
+.memoir h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+.memoir h2:lang(te) {
+  line-height: 1.5;
+  font-size: clamp(23px, 2.5vw, 30px);
+}
+.memoir span,
+.memoir a {
+  color: var(--gold);
+  font-weight: 700;
+}
+@media (max-width: 680px) {
+  .memoir > section {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
