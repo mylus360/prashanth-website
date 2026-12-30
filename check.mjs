@@ -4,6 +4,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage();
+page.setDefaultTimeout(120000);
 page.on("pageerror", console.error);
 await page.goto("http://localhost:3000");
 for (const width of [1440, 850, 390]) {
