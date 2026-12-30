@@ -193,16 +193,19 @@ export default function Site({
     interest.toLowerCase() === "stock market";
   const market = interests.find(isMarket);
   const otherInterests = interests.filter((item) => !isMarket(item));
+  const education = p.entries.filter((entry) => entry.category === "Education");
   const stockPriority = "The stock market is my utmost priority.";
   useEffect(() => {
     function update() {
       scroll(scrollY > 500);
       if (!about)
         setActive(
-          ["Interests", "My Journey"].find(
+          ["Interests", "Education", "My Journey"].find(
             (x) =>
               (document
-                .getElementById(x === "Interests" ? "interests" : "journey")
+                .getElementById(
+                  x === "My Journey" ? "journey" : x.toLowerCase(),
+                )
                 ?.getBoundingClientRect().top ?? Infinity) <
               innerHeight * 0.55,
           ) || "Home",
@@ -216,6 +219,7 @@ export default function Site({
     ["Home", "/"],
     ["About Me", "/about"],
     ["My Journey", "/#journey"],
+    ...(education.length ? [["Education", "/#education"]] : []),
     ...(interests.length ? [["Interests", "/#interests"]] : []),
   ];
   async function resume() {
@@ -447,6 +451,7 @@ export default function Site({
                   })}
                 </div>
                 {categories.map((c) => {
+                  if (c === "Education") return null;
                   const entries = p.entries.filter((x) => x.category === c);
                   return (
                     entries.length > 0 && (
@@ -459,7 +464,6 @@ export default function Site({
                               "Family memory": "Family memories",
                               Ambition: "Future ambitions",
                               Career: "Career highlights",
-                              Education: "Education",
                             }[c]
                           }
                         </h3>
@@ -480,6 +484,36 @@ export default function Site({
                 })}
               </div>
             </section>
+            {!!education.length && (
+              <section
+                id="education"
+                className="wrap section"
+                aria-labelledby="education-title"
+              >
+                <div className="eyebrow">Academic journey</div>
+                <h2 id="education-title">
+                  Education<b>.</b>
+                </h2>
+                <ol className="schools">
+                  {education.map((school, index) => (
+                    <li key={index}>
+                      <span>{school.date}</span>
+                      <div>
+                        <h3>{school.title}</h3>
+                        {school.body && <p>{school.body}</p>}
+                        {school.photo && (
+                          <img
+                            src={school.photo}
+                            alt={school.title}
+                            className="mt-4 max-w-full rounded-xl"
+                          />
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
             {!!interests.length && (
               <section className="wrap section" id="interests">
                 <div className="eyebrow">Beyond work</div>

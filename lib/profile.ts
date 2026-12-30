@@ -79,7 +79,36 @@ export const initial: Profile = schema.parse({
     "Stock Market, Technology, Programming, Education, Personal Development, Finance",
   photo: "",
   resume: "",
-  entries: [],
+  entries: [
+    {
+      category: "Education",
+      date: "2003–2013",
+      title: "Noble High School",
+      body: "Secondary School Certificate (SSC)",
+      photo: "",
+    },
+    {
+      category: "Education",
+      date: "2013–2015",
+      title: "TSRJC Sarvail, Nalgonda",
+      body: "Intermediate · Mathematics, Physics and Chemistry (MPC)",
+      photo: "",
+    },
+    {
+      category: "Education",
+      date: "2015–2017",
+      title: "Government College of Physical Education, Hyderabad",
+      body: "Diploma in Physical Education (D.P.Ed) · Osmania University",
+      photo: "",
+    },
+    {
+      category: "Education",
+      date: "2017–2020",
+      title: "New Aadarsha Degree College",
+      body: "B.Sc · Mathematics, Physics and Computer Science (MPCs) · Osmania University",
+      photo: "",
+    },
+  ],
 });
 export const split = (s: string) =>
   s
